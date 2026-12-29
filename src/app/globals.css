@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--fuente), system-ui, sans-serif;
+  --color-fondo: #eef0f4;
+  --color-papel: #ffffff;
+  --color-tinta: #171b2c;
+  --color-suave: #5a6078;
+  --color-linea: #d6d9e3;
+  --color-marca: #2f3fc4;
+  --color-marca-fuerte: #232f98;
+  --color-marca-tenue: #e6e9fb;
+  --color-bien: #11693f;
+  --color-bien-tenue: #dcf1e5;
+  --color-ojo: #85500a;
+  --color-ojo-tenue: #fbecd0;
+  --color-mal: #a92525;
+  --color-mal-tenue: #fbe3e1;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-fondo text-tinta font-sans antialiased; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, summary, [type="submit"] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-marca); outline-offset: 2px; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@utility boton { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-center font-semibold transition-colors disabled:opacity-60; }
+
+@layer components {
+  .boton-principal { @apply boton bg-marca text-white hover:bg-marca-fuerte; }
+  .boton-secundario { @apply boton border border-linea bg-papel text-tinta hover:bg-fondo; }
+  .boton-texto { @apply inline-flex min-h-11 items-center gap-1.5 font-semibold text-marca underline-offset-4 hover:underline; }
+  .campo { @apply mt-1 block min-h-12 w-full rounded-lg border border-[#8b91a7] bg-papel px-3 text-base; }
+  .panel { @apply rounded-xl bg-papel p-4 sm:p-5; }
+  .titulo { @apply text-2xl font-bold tracking-tight sm:text-3xl; }
+  .subtitulo { @apply text-lg font-bold; }
+}
+
+/* El pase: dos muescas laterales, como un ticket. */
+.pase {
+  --m: 11px;
+  mask: radial-gradient(circle var(--m) at 0 var(--corte), #0000 98%, #000) 0 0 / 51% 100% no-repeat,
+        radial-gradient(circle var(--m) at 100% var(--corte), #0000 98%, #000) 100% 0 / 51% 100% no-repeat;
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
